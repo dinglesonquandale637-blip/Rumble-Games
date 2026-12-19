@@ -1,3 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumble Games</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #07101f;
+    --panel: #101e34;
+    --blue: #287cff;
+    --light-blue: #67b2ff;
+    --text: #ffffff;
+    --muted: #9aacc5;
+}
+
+body {
+    background: var(--background);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 75px;
+    background: #091629;
+    border-bottom: 1px solid #1c3455;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
 .logo {
     font-size: 25px;
     font-weight: 900;
