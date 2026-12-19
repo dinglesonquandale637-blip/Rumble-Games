@@ -1,455 +1,154 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07101f">
 <title>Rumble Games</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --background: #07101f;
-    --panel: #101e34;
-    --blue: #287cff;
-    --light-blue: #67b2ff;
-    --text: #ffffff;
-    --muted: #9aacc5;
-}
-
-body {
-    background: var(--background);
-    font-family: Arial, sans-serif;
-    color: var(--text);
-    min-height: 100vh;
-}
-
-/* HEADER */
-
-header {
-    height: 75px;
-    background: #091629;
-    border-bottom: 1px solid #1c3455;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--blue);
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    color: #b6c8df;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-/* HERO */
-
-.hero {
-    padding: 75px 20px 65px;
-    text-align: center;
-    background:
-        radial-gradient(ellipse at top, #153d70 0%, #0a1a31 48%, #07101f 100%);
-}
-
-.hero-tag {
-    display: inline-block;
-    background: #173c70;
-    color: #85bdff;
-    border: 1px solid #2862a8;
-    padding: 8px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 22px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 7vw, 75px);
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.hero h1 span {
-    color: var(--blue);
-}
-
-.hero p {
-    color: #b2c5df;
-    margin-top: 15px;
-    font-size: 17px;
-}
-
-.hero-buttons {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.btn {
-    padding: 14px 26px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.primary {
-    background: var(--blue);
-    color: white;
-}
-
-.primary:hover {
-    background: #4a91ff;
-    transform: translateY(-3px);
-}
-
-.secondary {
-    border: 1px solid #41618a;
-    color: white;
-}
-
-.secondary:hover {
-    background: #19304e;
-}
-
-/* MAIN */
-
-main {
-    max-width: 1250px;
-    margin: auto;
-    padding: 45px 25px;
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 22px;
-    gap: 15px;
-}
-
-.section-heading h2 {
-    font-size: 24px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 6px;
-}
-
-/* SEARCH */
-
-.search-box {
-    margin-bottom: 35px;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 17px 20px;
-    border-radius: 10px;
-    background: #101e34;
-    border: 1px solid #263e5f;
-    outline: none;
-    color: white;
-    font-size: 15px;
-}
-
-.search-box input:focus {
-    border-color: var(--blue);
-}
-
-.search-box input::placeholder {
-    color: #7187a4;
-}
-
-/* GAMES */
-
-.games {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 20px;
-}
-
-.game-card {
-    background: var(--panel);
-    border: 1px solid #213958;
-    border-radius: 13px;
-    overflow: hidden;
-    transition: 0.25s;
-    cursor: pointer;
-}
-
-.game-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--blue);
-    box-shadow: 0 10px 35px #00000055;
-}
-
-.game-art {
-    height: 135px;
-    background: linear-gradient(135deg, #173e70, #10243e);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 55px;
-}
-
-.game-info {
-    padding: 18px;
-}
-
-.game-info h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.game-info p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-}
-
-.play-label {
-    display: inline-block;
-    margin-top: 15px;
-    background: #1d5fc0;
-    color: white;
-    padding: 8px 17px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.coming-soon {
-    opacity: 0.75;
-}
-
-.coming-soon .play-label {
-    background: #33445b;
-}
-
-/* FEATURE */
-
-.featured {
-    margin-top: 55px;
-    background: linear-gradient(110deg, #12396a, #10213b);
-    border: 1px solid #28558a;
-    border-radius: 15px;
-    padding: 35px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.featured h2 {
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.featured p {
-    color: #b6cbe5;
-}
-
-.featured-icon {
-    font-size: 65px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid #1b304b;
-    text-align: center;
-    padding: 30px;
-    margin-top: 50px;
-    color: #7288a5;
-    font-size: 13px;
-}
-
-@media(max-width: 600px) {
-    header {
-        padding: 0 18px;
-    }
-
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 55px 15px;
-    }
-
-    main {
-        padding: 30px 16px;
-    }
-
-    .featured {
-        padding: 25px;
-    }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#07101f;--panel:#101e34;--blue:#287cff;--text:#fff;--muted:#9aacc5}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:74px;background:#091629;border-bottom:1px solid #1c3455;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}
+nav{display:flex;gap:24px}nav a{color:#b6c8df;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+.hero{text-align:center;padding:72px 20px 65px;background:radial-gradient(ellipse at top,#153d70 0%,#0a1a31 48%,#07101f 100%)}
+.hero-tag{display:inline-block;background:#173c70;color:#85bdff;border:1px solid #2862a8;padding:8px 17px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+.hero h1{font-size:clamp(42px,7vw,74px);font-weight:900;letter-spacing:3px}.hero h1 span{color:var(--blue)}
+.hero p{color:#b2c5df;margin-top:14px;font-size:17px}
+.hero-button{display:inline-block;margin-top:28px;padding:14px 25px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:bold;transition:.2s}.hero-button:hover{background:#4a91ff;transform:translateY(-3px)}
+main{max-width:1250px;margin:auto;padding:42px 25px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-heading h2{font-size:24px}.section-heading p{color:var(--muted);font-size:13px;margin-top:6px}
+.count{color:#91bfff;font-size:13px;white-space:nowrap}
+.search-box{margin-bottom:25px}.search-box input{width:100%;padding:16px 19px;border-radius:10px;background:#101e34;border:1px solid #263e5f;outline:none;color:#fff;font-size:15px}.search-box input:focus{border-color:var(--blue)}.search-box input::placeholder{color:#7187a4}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:19px}
+.game-card{background:var(--panel);border:1px solid #213958;border-radius:13px;overflow:hidden;transition:.22s;cursor:pointer;min-width:0}.game-card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 12px 30px #0005}
+.game-art{height:135px;display:flex;align-items:center;justify-content:center;font-size:57px;background:linear-gradient(135deg,#173e70,#10243e);position:relative;overflow:hidden}.game-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff12;border-radius:50%;right:-45px;top:-85px;box-shadow:0 0 0 20px #ffffff08,0 0 0 40px #ffffff05}
+.game-info{padding:17px}.game-info h3{font-size:18px;margin-bottom:7px}.game-info p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:8px}.play-label{display:inline-block;background:#1d5fc0;color:#fff;padding:8px 14px;border-radius:6px;font-size:11px;font-weight:bold}.game-type{color:#8298b5;font-size:11px}
+.empty{display:none;text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+.featured{margin-top:48px;background:linear-gradient(110deg,#12396a,#10213b);border:1px solid #28558a;border-radius:15px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.featured h2{font-size:25px;margin-bottom:9px}.featured p{color:#b6cbe5}.featured-icon{font-size:55px}
+footer{border-top:1px solid #1b304b;text-align:center;padding:28px;margin-top:45px;color:#7288a5;font-size:13px}
+/* In-page game player */
+#player{display:none;position:fixed;inset:0;z-index:20;background:#02060deF;align-items:center;justify-content:center;padding:20px}
+#player.open{display:flex}
+.player-window{width:min(1200px,96vw);height:min(780px,92vh);background:#080f1c;border:1px solid #345477;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 25px 80px #000b}
+.player-bar{height:48px;flex:0 0 48px;background:#101e34;border-bottom:1px solid #29415f;display:flex;align-items:center;justify-content:space-between;padding:0 13px;gap:12px}
+#playerTitle{font-weight:bold;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-controls{display:flex;gap:7px}.player-controls button{width:32px;height:30px;border:1px solid #38516f;border-radius:6px;background:#1b304b;color:white;cursor:pointer;font-size:16px}.player-controls button:hover{background:#285080}.player-controls .close-btn:hover{background:#a83242;border-color:#d94b5b}
+#gameFrame{width:100%;height:100%;border:0;background:#000;flex:1}
+#player.minimized{inset:auto 18px 18px auto;width:min(390px,calc(100vw - 24px));height:250px;padding:0;background:transparent;display:flex}
+#player.minimized .player-window{width:100%;height:100%;border-radius:10px;box-shadow:0 10px 40px #000c}
+#player.minimized .player-bar{height:40px;flex-basis:40px}
+#player.minimized #gameFrame{pointer-events:none}
+#player.minimized .maximize-btn{display:inline-block}
+.maximize-btn{display:none}
+@media(max-width:600px){header{padding:0 16px;height:65px}.logo{font-size:19px}nav{gap:12px}nav a{font-size:12px}.hero{padding:55px 15px}.hero p{font-size:15px}main{padding:30px 16px}.section-heading h2{font-size:21px}.games{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.game-art{height:110px;font-size:48px}.game-info{padding:13px}.game-info h3{font-size:16px}.game-info p{font-size:12px}.featured{padding:22px}.featured h2{font-size:21px}#player{padding:0}.player-window{width:100%;height:100%;max-height:none;border-radius:0;border:0}#player.minimized{inset:auto 10px 10px auto;width:min(330px,calc(100vw - 20px));height:210px}.player-bar{border-radius:0}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">RUMBLE<span> GAMES</span></div>
-
-    <nav>
-        <a href="#">Home</a>
-        <a href="#games">Games</a>
-        <a href="#coming">Coming Soon</a>
-    </nav>
+  <div class="logo">RUMBLE<span> GAMES</span></div>
+  <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#coming">Coming Soon</a></nav>
 </header>
-
-<section class="hero">
-    <div class="hero-tag">WELCOME TO RUMBLE</div>
-
-    <h1>LET'S <span>PLAY.</span></h1>
-
-    <p>Your destination for awesome games, entertainment, and fun.</p>
-
-    <div class="hero-buttons">
-        <a href="#games" class="btn primary">Explore Games</a>
-        <a href="#coming" class="btn secondary">Coming Soon</a>
-    </div>
+<section class="hero" id="home">
+  <div class="hero-tag">YOUR GAME DESTINATION</div>
+  <h1>LET'S <span>PLAY.</span></h1>
+  <p>Pick a game, jump in, and have fun.</p>
+  <a class="hero-button" href="#games">Explore Games ↓</a>
 </section>
-
 <main>
-
-    <div class="section-heading" id="games">
-        <div>
-            <h2>🎮 Game Library</h2>
-            <p>Find something fun to play.</p>
-        </div>
-    </div>
-
-    <div class="search-box">
-        <input
-            type="text"
-            id="gameSearch"
-            placeholder="🔍 Search for a game..."
-            oninput="searchGames()"
-        >
-    </div>
-
-    <section class="games" id="gameList">
-
-        <div class="game-card">
-            <div class="game-art">🎳</div>
-            <div class="game-info">
-                <h3>Bowling</h3>
-                <p>Hit the lanes and knock down all the pins!</p>
-                <span class="play-label">PLAY NOW</span>
-            </div>
-        </div>
-
-        <div class="game-card">
-            <div class="game-art">🚗</div>
-            <div class="game-info">
-                <h3>Racing Games</h3>
-                <p>Get behind the wheel and start racing.</p>
-                <span class="play-label">PLAY NOW</span>
-            </div>
-        </div>
-
-        <div class="game-card">
-            <div class="game-art">🧱</div>
-            <div class="game-info">
-                <h3>Voxel Sandbox</h3>
-                <p>Explore a blocky world and have fun.</p>
-                <span class="play-label">PLAY NOW</span>
-            </div>
-        </div>
-
-        <div class="game-card">
-            <div class="game-art">🏀</div>
-            <div class="game-info">
-                <h3>Sports Games</h3>
-                <p>Play exciting sports and challenge yourself.</p>
-                <span class="play-label">PLAY NOW</span>
-            </div>
-        </div>
-
-        <div class="game-card coming-soon">
-            <div class="game-art">🎮</div>
-            <div class="game-info">
-                <h3>More Games</h3>
-                <p>New games are on the way!</p>
-                <span class="play-label">COMING SOON</span>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="featured" id="coming">
-        <div>
-            <h2>🚀 More Fun Is Coming</h2>
-            <p>Stay tuned for new games and updates on Rumble Games!</p>
-        </div>
-
-        <div class="featured-icon">🎮</div>
-    </section>
-
+  <div class="section-heading" id="games">
+    <div><h2>🎮 Game Library</h2><p>Choose a game to start playing.</p></div>
+    <span class="count" id="gameCount">8 GAMES</span>
+  </div>
+  <div class="search-box"><input id="gameSearch" type="search" placeholder="🔎 Search games..." autocomplete="off" oninput="searchGames()"></div>
+  <section class="games" id="gameList">
+    <article class="game-card" data-title="geometry dash" onclick="openGame('Geometry Dash','geometry_dash_webport.html')">
+      <div class="game-art">🟩</div><div class="game-info"><h3>Geometry Dash</h3><p>Jump, dodge obstacles, and keep the rhythm.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Platformer</span></div></div>
+    </article>
+    <article class="game-card" data-title="bounce masters bouncemasters" onclick="openGame('Bounce Masters','bounce_masters.html')">
+      <div class="game-art">🐧</div><div class="game-info"><h3>Bounce Masters</h3><p>Launch your penguin and see how far it can go.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Arcade</span></div></div>
+    </article>
+    <article class="game-card" data-title="bloxorz" onclick="openGame('Bloxorz','bloxorz(1).html')">
+      <div class="game-art">🧊</div><div class="game-info"><h3>Bloxorz</h3><p>Move the block carefully and reach the goal.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Puzzle</span></div></div>
+    </article>
+    <article class="game-card" data-title="bloons td 6 bloons tower defense 6" onclick="openGame('Bloons TD 6','bloons_td_6.html')">
+      <div class="game-art">🐵</div><div class="game-info"><h3>Bloons TD 6</h3><p>Build your defense and stop the bloons.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Strategy</span></div></div>
+    </article>
+    <article class="game-card" data-title="blade ball" onclick="openGame('Blade Ball','blade_ball.html')">
+      <div class="game-art">⚔️</div><div class="game-info"><h3>Blade Ball</h3><p>React quickly and send the ball back.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Action</span></div></div>
+    </article>
+    <article class="game-card" data-title="baldis basics baldi's basics" onclick="openGame('Baldi’s Basics','baldis_basics.html')">
+      <div class="game-art">📚</div><div class="game-info"><h3>Baldi's Basics</h3><p>Explore the schoolhouse and solve the notebooks.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Adventure</span></div></div>
+    </article>
+    <article class="game-card" data-title="bad parenting" onclick="openGame('Bad Parenting','bad_parenting.html')">
+      <div class="game-art">🏠</div><div class="game-info"><h3>Bad Parenting</h3><p>Enter this atmospheric story adventure.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Adventure</span></div></div>
+    </article>
+    <article class="game-card" data-title="backyard baseball 97 baseball" onclick="openGame('Backyard Baseball ’97','backyard_baseball__97.html')">
+      <div class="game-art">⚾</div><div class="game-info"><h3>Backyard Baseball '97</h3><p>Step up to the plate for some classic baseball.</p><div class="card-bottom"><span class="play-label">PLAY NOW</span><span class="game-type">Sports</span></div></div>
+    </article>
+    <div class="empty" id="noResults">No games found. Try another search.</div>
+  </section>
+  <section class="featured" id="coming"><div><h2>🚀 More Games Coming Soon</h2><p>Keep checking back for more games and updates.</p></div><div class="featured-icon">🎮</div></section>
 </main>
+<footer>© 2026 Rumble Games. All rights reserved.</footer>
 
-<footer>
-    © 2026 Rumble Games. All rights reserved.
-</footer>
-
+<div id="player" aria-hidden="true">
+  <div class="player-window">
+    <div class="player-bar">
+      <span id="playerTitle">Game</span>
+      <div class="player-controls">
+        <button type="button" title="Minimize" aria-label="Minimize game" onclick="minimizeGame()">−</button>
+        <button type="button" class="maximize-btn" title="Restore" aria-label="Restore game" onclick="restoreGame()">□</button>
+        <button type="button" title="Fullscreen" aria-label="Fullscreen" onclick="fullscreenGame()">⛶</button>
+        <button type="button" class="close-btn" title="Close" aria-label="Close game" onclick="closeGame()">×</button>
+      </div>
+    </div>
+    <iframe id="gameFrame" title="Game player" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe>
+  </div>
+</div>
 <script>
-function searchGames() {
-    const search = document
-        .getElementById("gameSearch")
-        .value.toLowerCase();
-
-    const cards = document.querySelectorAll(".game-card");
-
-    cards.forEach(card => {
-        const name = card.innerText.toLowerCase();
-
-        card.style.display = name.includes(search)
-            ? ""
-            : "none";
-    });
+const player = document.getElementById('player');
+const gameFrame = document.getElementById('gameFrame');
+const playerTitle = document.getElementById('playerTitle');
+function openGame(title, file) {
+  playerTitle.textContent = title;
+  player.classList.remove('minimized');
+  player.classList.add('open');
+  player.setAttribute('aria-hidden', 'false');
+  gameFrame.src = file;
+  document.body.style.overflow = 'hidden';
 }
+function closeGame() {
+  player.classList.remove('open', 'minimized');
+  player.setAttribute('aria-hidden', 'true');
+  gameFrame.src = 'about:blank';
+  document.body.style.overflow = '';
+}
+function minimizeGame() { player.classList.add('minimized'); }
+function restoreGame() { player.classList.remove('minimized'); }
+function fullscreenGame() {
+  const frame = gameFrame;
+  if (frame.requestFullscreen) frame.requestFullscreen();
+  else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+}
+function searchGames() {
+  const query = document.getElementById('gameSearch').value.toLowerCase().trim();
+  const cards = [...document.querySelectorAll('.game-card')];
+  let visible = 0;
+  cards.forEach(card => {
+    const matches = (card.dataset.title + ' ' + card.innerText).toLowerCase().includes(query);
+    card.style.display = matches ? '' : 'none';
+    if (matches) visible++;
+  });
+  document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+  document.getElementById('gameCount').textContent = visible + (visible === 1 ? ' GAME' : ' GAMES');
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && player.classList.contains('open') && !player.classList.contains('minimized')) closeGame();
+});
 </script>
-
 </body>
 </html>
